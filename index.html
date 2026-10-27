@@ -800,6 +800,9 @@
     .pp-tags { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px; padding:0; list-style:none; }
     .detail-body .pp-tags li { margin:0; padding:7px 13px; border-radius:100px; background:var(--mint); color:var(--sage-deep); font-size:13.5px; font-weight:500; line-height:1.2; }
     .detail-body .pp-tags li::before { content:none; }
+    .detail-body ul.pp-list-f { margin:4px 0 0; padding:0; list-style:none; }
+    .detail-body ul.pp-list-f li { font-size:15px; color:var(--ink); line-height:1.55; padding-left:18px; margin-bottom:6px; }
+    .detail-body ul.pp-list-f li::before { content:""; position:absolute; left:2px; top:.6em; width:6px; height:6px; border-radius:50%; background:var(--sage); }
     .pp .btn-primary .ic-wa { width:18px; height:18px; }
     @media(max-width:600px){
       .detail-body .pp-list li.pp { padding:20px; }
@@ -1735,16 +1738,27 @@ var PARCEIROS = [
   {
     foto: "images/parceiro-jessica-gomes.webp",
     nome: "Jessica Sousa da Silva Gomes",
-    titulo: "Neuropsicopedagoga Clínica | Pedagoga | Aplicadora ABA",
+    titulo: "Neuropsicopedagoga Clínica",
     registro: "",
     especialidade: "Neuropsicopedagogia clínica e intervenção ABA",
-    publico: "",
-    modalidade: "",
-    formacao: "Graduada em Pedagogia pela Universidade de Mogi das Cruzes, Jessica possui pós-graduação em Neuropsicopedagogia Clínica e Institucional, Educação Inclusiva e Intervenção ABA aplicada ao Transtorno do Espectro Autista (TEA). Sua formação também inclui especializações em Diagnóstico e Intervenção em Dificuldades de Aprendizagem, Psicomotricidade e Arteterapia.",
+    publico: "Crianças e adolescentes",
+    modalidade: "Presencial",
+    formacao: [
+      "Graduação em Pedagogia (Universidade de Mogi das Cruzes)",
+      "Pós-graduação em Neuropsicopedagogia Clínica e Institucional",
+      "Pós-graduação em Intervenção ABA Aplicada ao TEA",
+      "Pós-graduação em Educação Inclusiva",
+      "Pós-graduação em Diagnóstico e Intervenção em Dificuldades de Aprendizagem",
+      "Pós-graduação em Psicomotricidade",
+      "Pós-graduação em Arteterapia",
+      "Pós-graduação em Ludicidade e Pedagogia do Brincar",
+      "Pós-graduação em Psicopedagogia Baseada na Análise do Comportamento Aplicada (CBI of Miami, em andamento)"
+    ],
     abordagem: "",
     apresentacao: [
-      "Tem experiência em atendimento neuropsicopedagógico clínico, acompanhamento terapêutico domiciliar e aplicação de intervenções ABA no contexto escolar. Seu trabalho é voltado ao desenvolvimento e à aprendizagem, considerando as necessidades individuais e utilizando recursos pedagógicos e atividades lúdicas.",
-      "Atualmente, está ampliando sua formação com a pós-graduação em Psicopedagogia Baseada na Análise do Comportamento Aplicada, pelo CBI of Miami."
+      "Pedagoga com formação complementar em aprendizagem, desenvolvimento infantil, educação inclusiva e intervenção comportamental, Jessica dedica sua trajetória ao acompanhamento de crianças e adolescentes, considerando suas individualidades, potencialidades e necessidades. Tem experiência na área educacional, no acompanhamento terapêutico e na intervenção ABA, incluindo o atendimento de crianças com Transtorno do Espectro Autista (TEA).",
+      "Nos atendimentos neuropsicopedagógicos, planeja propostas individualizadas, respeitando o ritmo de cada criança e usando jogos, brincadeiras e atividades lúdicas para favorecer a aprendizagem e o desenvolvimento de habilidades. Considera também aspectos como atenção, habilidades cognitivas e desenvolvimento pedagógico.",
+      "Valoriza a parceria com a família, por meio do diálogo e da troca de informações, para que o acompanhamento seja conduzido de forma alinhada às necessidades da criança."
     ],
     areas: ["Neuropsicopedagogia clínica", "Dificuldades de aprendizagem", "Apoio ao processo de alfabetização", "Desenvolvimento de habilidades no contexto educacional", "Intervenções educacionais e comportamentais para pessoas com TEA"],
     whatsapp: ""
@@ -1757,7 +1771,10 @@ var PARCEIROS = [
   var esc = function(t){ return String(t || "").replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); };
   var list = document.getElementById("ppList"), faces = document.getElementById("ppFaces"), hfaces = document.getElementById("heroFaces");
   var html = "", fhtml = "", hhtml = "";
-  var row = function(rot, val){ return val ? '<div><dt>' + rot + '</dt><dd>' + esc(val) + '</dd></div>' : ''; };
+  var row = function(rot, val){
+    if (Array.isArray(val)) return val.length ? '<div><dt>' + rot + '</dt><dd><ul class="pp-list-f">' + val.map(function(v){ return '<li>' + esc(v) + '</li>'; }).join('') + '</ul></dd></div>' : '';
+    return val ? '<div><dt>' + rot + '</dt><dd>' + esc(val) + '</dd></div>' : '';
+  };
   PARCEIROS.forEach(function(p, i){
     var primeiro = p.nome.split(" ")[0];
     var msg = encodeURIComponent("Olá! Vi o site da Alpha Equilíbrio e gostaria de agendar um atendimento com " + p.nome + ".");
