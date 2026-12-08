@@ -859,6 +859,145 @@
     .pp-det .pp-info { grid-template-columns:1fr; }
     @media(max-width:760px){ .pp .btn-primary { padding:15px 18px; font-size:14px; } .pp-info.pp-sum { grid-template-columns:1fr 1fr; } .pp-info.pp-sum div:first-child { grid-column:1 / -1; } .pp-actions > * { width:100%; justify-content:center; } }
 
+
+    /* ============ TOPO: EQUIPE + GOOGLE ============ */
+    .hero { flex-direction:column; padding-bottom:56px; }
+    .hero-inner { width:100%; }
+    .hero-actions { margin-bottom:26px; }
+    .g-badge { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-size:14px; padding:8px 16px; border-radius:100px; background:rgba(255,255,255,.8); border:1px solid #fff; box-shadow:0 10px 24px -18px rgba(15,61,42,.5); }
+    .g-badge strong { font-weight:700; }
+    .g-badge:hover { background:#fff; }
+    .g-stars { display:flex; gap:2px; color:var(--star); }
+    .g-stars .ic { width:15px; height:15px; }
+    .hero-g { animation:heroFade .7s 1.05s cubic-bezier(.2,.7,.2,1) both; }
+    .g-dark { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff; box-shadow:none; margin-top:-8px; }
+    .g-dark:hover { background:rgba(255,255,255,.14); }
+    .hero-team { width:100%; max-width:1140px; margin:44px auto 0; animation:heroFade .8s 1.15s cubic-bezier(.2,.7,.2,1) both; }
+    .ht-label { font-size:14px; font-weight:600; color:var(--sage-dk); text-align:center; margin-bottom:14px; }
+    .ht-list { list-style:none; margin:0; padding:0; display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+    .ht-card { display:flex; align-items:center; gap:14px; text-align:left; text-decoration:none; color:inherit; height:100%;
+      background:rgba(255,255,255,.82); border:1px solid #fff; border-radius:22px; padding:12px 20px 12px 12px; min-width:270px;
+      box-shadow:0 16px 36px -24px rgba(15,61,42,.5); transition:transform .25s, box-shadow .25s; }
+    .ht-card:hover { transform:translateY(-3px); box-shadow:0 22px 44px -24px rgba(15,61,42,.55); }
+    .ht-card img { width:72px; height:72px; border-radius:18px; object-fit:cover; flex-shrink:0; }
+    .ht-lead .ht-card { background:#fff; box-shadow:0 0 0 2px var(--sage) inset, 0 18px 40px -24px rgba(15,61,42,.55); }
+    .ht-lead .ht-card img { width:84px; height:84px; }
+    .ht-card small { display:block; font-size:12px; font-weight:600; color:var(--sage-dk); }
+    .ht-card strong { display:block; font-family:var(--serif); font-size:18px; font-weight:600; color:var(--ink); line-height:1.2; }
+    .ht-card em { display:block; font-style:normal; font-size:13px; color:var(--ink-soft); line-height:1.35; max-width:22ch; }
+    .ht-card b { display:block; font-size:12.5px; font-weight:600; color:var(--sage-dk); margin-top:2px; }
+    .ht-hint { display:none; }
+    @media(max-width:768px){
+      .hero-team { margin-top:34px; }
+      .ht-list { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px; margin:0 -20px; padding:4px 20px 10px; scroll-padding:0 20px; scrollbar-width:none; }
+      .ht-list::-webkit-scrollbar { display:none; }
+      .ht-item { flex:0 0 84%; scroll-snap-align:start; }
+      .ht-card { min-width:0; }
+      .ht-hint { display:block; text-align:center; font-size:12.5px; color:var(--ink-soft); margin-top:6px; }
+    }
+
+    /* ============ FAIXA DE TEMAS ============ */
+    .temas { position:relative; z-index:1; background:var(--forest); overflow:hidden; padding:20px 0; }
+    .temas-track { display:flex; width:max-content; animation:temas 48s linear infinite; }
+    .temas:hover .temas-track { animation-play-state:paused; }
+    .temas ul { display:flex; list-style:none; margin:0; padding:0; }
+    .temas li { font-family:var(--serif); font-style:italic; font-size:22px; color:#D6EFE0; white-space:nowrap; padding:0 22px; display:flex; align-items:center; gap:44px; }
+    .temas li::after { content:""; width:7px; height:7px; border-radius:50%; background:#9FD9B8; margin-left:22px; }
+    @keyframes temas { to { transform:translateX(-50%); } }
+    html.a11y-calm .temas-track { animation:none !important; }
+    html.a11y-calm .temas ul[aria-hidden] { display:none; }
+    html.a11y-calm .temas ul { flex-wrap:wrap; justify-content:center; row-gap:8px; width:100vw; }
+    @media (prefers-reduced-motion: reduce) {
+      .temas-track { animation:none; }
+      .temas ul[aria-hidden] { display:none; }
+      .temas ul { flex-wrap:wrap; justify-content:center; row-gap:8px; width:100vw; }
+    }
+    @media(max-width:600px){ .temas li { font-size:18px; padding:0 16px; } .temas li::after { margin-left:16px; } .temas { padding:16px 0; } }
+
+    /* ============ POR ONDE COMEÇAR ============ */
+    .tabs-box { padding:10px; }
+    .tablist { display:flex; gap:6px; padding:6px; background:var(--mint); border-radius:20px; overflow-x:auto; scrollbar-width:none; }
+    .tablist::-webkit-scrollbar { display:none; }
+    .tab { flex:1; border:0; background:none; cursor:pointer; padding:13px 18px; border-radius:15px; font:600 15px "Inter",sans-serif; color:var(--sage-deep); white-space:nowrap; transition:background .2s, color .2s, box-shadow .2s; }
+    .tab:hover { background:rgba(255,255,255,.6); }
+    .tab[aria-selected="true"] { background:#fff; color:var(--ink); box-shadow:0 8px 20px -14px rgba(15,61,42,.6); }
+    .tab:focus-visible { outline:3px solid var(--sage); outline-offset:2px; }
+    .tab-panel { display:grid; grid-template-columns:1.25fr 1fr; gap:36px; padding:32px 30px 26px; }
+    .tab-panel[hidden] { display:none; }
+    .tp-main h3 { font-family:var(--serif); font-size:30px; font-weight:500; line-height:1.15; color:var(--ink); margin-bottom:12px; }
+    .tp-main > p { font-size:16px; color:var(--ink-soft); line-height:1.75; margin-bottom:22px; max-width:52ch; }
+    .tp-sub { font-size:13px; font-weight:600; color:var(--sage-dk); margin-bottom:10px; }
+    .tp-areas { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+    .tp-areas a { display:inline-flex; padding:9px 15px; border-radius:100px; background:var(--mint); color:var(--sage-deep); font-size:14px; font-weight:500; text-decoration:none; transition:background .2s; }
+    .tp-areas a:hover { background:#d1eadb; }
+    .tp-side { border-left:1px solid var(--rule); padding-left:32px; display:flex; flex-direction:column; }
+    .tp-pros { list-style:none; margin:0 0 22px; padding:0; display:flex; flex-direction:column; gap:12px; }
+    .tp-pros li { display:flex; align-items:center; gap:12px; }
+    .tp-pros img { width:48px; height:48px; border-radius:14px; object-fit:cover; flex-shrink:0; }
+    .tp-pros strong { display:block; font-family:var(--serif); font-size:17px; font-weight:600; color:var(--ink); line-height:1.2; }
+    .tp-pros em { display:block; font-style:normal; font-size:13px; color:var(--ink-soft); }
+    .tp-side .btn-primary { margin-top:auto; align-self:flex-start; }
+    .tp-side .btn-primary .ic-wa, .qc-lead .ic-wa { width:18px; height:18px; }
+    @media(max-width:860px){
+      .tab-panel { grid-template-columns:1fr; gap:24px; padding:24px 18px 20px; }
+      .tp-side { border-left:0; padding-left:0; border-top:1px solid var(--rule); padding-top:22px; }
+      .tp-side .btn-primary { align-self:stretch; justify-content:center; }
+      .tablist { display:grid; grid-template-columns:1fr 1fr; }
+      .tab { padding:12px 10px; }
+      .tp-main h3 { font-size:25px; }
+    }
+
+    /* ============ QUEM CUIDA DE VOCÊ ============ */
+    .qc-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:22px; align-items:stretch; }
+    .qc-lead { display:grid; grid-template-columns:200px 1fr; gap:26px; align-items:center; padding:26px; }
+    .qc-lead img, .qc-card img { width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:20px; display:block; }
+    .qc-tag { font-size:12.5px; font-weight:600; color:var(--sage-dk); margin-bottom:4px; }
+    .qc-lead h3 { font-family:var(--serif); font-size:30px; font-weight:600; line-height:1.12; color:var(--ink); margin-bottom:6px; }
+    .qc-role { font-size:14px; font-weight:600; color:var(--sage-dk); margin-bottom:10px; }
+    .qc-txt { font-size:15px; color:var(--ink-soft); line-height:1.7; margin-bottom:18px; }
+    .qc-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .qc-actions .btn-ghost { padding:12px 22px; font-size:14px; }
+    .qc-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:22px; }
+    .qc-card { display:grid; grid-template-columns:116px 1fr; gap:20px; align-items:center; padding:18px; }
+    .qc-card h3 { font-family:var(--serif); font-size:22px; font-weight:600; line-height:1.15; color:var(--ink); margin-bottom:4px; }
+    .qc-card .qc-role { font-size:13.5px; margin-bottom:4px; }
+    .qc-info { font-size:13.5px; color:var(--ink-soft); margin-bottom:2px; }
+    .qc-card .btn-link { font-size:14px; margin-top:6px; }
+    .qc-foot { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-top:28px; }
+    .qc-staff { display:inline-flex; align-items:center; gap:12px; text-decoration:none; color:var(--sage-dk); font-weight:600; font-size:14.5px; }
+    .qc-staff:hover span:last-child { text-decoration:underline; }
+    .qc-staff-faces { display:flex; }
+    .qc-staff-faces img { width:40px; height:40px; border-radius:50%; object-fit:cover; border:3px solid var(--bg); }
+    .qc-staff-faces img + img { margin-left:-12px; }
+    @media(max-width:980px){ .qc-grid { grid-template-columns:1fr; } }
+    @media(max-width:600px){
+      .qc-lead { grid-template-columns:1fr; padding:20px; gap:18px; }
+      .qc-lead img { max-width:220px; }
+      .qc-lead h3 { font-size:26px; }
+      .qc-card { grid-template-columns:88px 1fr; gap:14px; padding:14px; }
+      .qc-card h3 { font-size:19px; }
+      .qc-foot { flex-direction:column; align-items:stretch; }
+      .qc-foot .btn-primary { justify-content:center; }
+    }
+
+    /* ============ RODAPÉ ESCURO ============ */
+    .footer { background:var(--forest); color:rgba(255,255,255,.82); margin-top:24px; }
+    .footer .logo-img-foot { filter:brightness(0) invert(1); opacity:.95; }
+    .footer-brand p { color:rgba(255,255,255,.78); }
+    .footer-contact a { color:#B9E6CB; }
+    .footer .addr .ic { color:#9FD9B8; }
+    .footer-links a { color:rgba(255,255,255,.8); }
+    .footer-links a:hover { color:#fff; }
+    .footer-bottom { border-top-color:rgba(255,255,255,.12); }
+    .footer-bottom p { color:rgba(255,255,255,.62); }
+    .footer :focus-visible { outline-color:#9FD9B8; }
+    .crise { display:flex; gap:14px; align-items:flex-start; padding:18px 20px; margin-bottom:28px; border-radius:18px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); }
+    .crise .ic { width:22px; height:22px; color:#9FD9B8; flex-shrink:0; margin-top:2px; }
+    .crise p { font-size:14px; line-height:1.65; color:rgba(255,255,255,.85); }
+    .crise strong { color:#fff; }
+    .crise a { color:#fff; font-weight:700; text-underline-offset:3px; }
+    html.a11y-hc .footer { background:#00281A; }
+
     /* ============ MOBILE FIXES ============ */
     @media(max-width:600px) {
       .bg-fixed { display:none !important; }
@@ -972,7 +1111,7 @@
       <li><a href="#home">Início</a></li>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#areas">Áreas</a></li>
-      <li><a href="#modalidades">Atendimento</a></li>
+      <li><a href="#quem-cuida">Equipe</a></li>
       <li><a href="#depoimentos">Depoimentos</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#parceiros" class="nav-hl">Parceiros</a></li>
@@ -996,22 +1135,33 @@
     <p class="hero-eyebrow">Clínica de Psicologia</p>
     <h1 class="hero-title"><span class="hl"><span>Alpha</span></span><span class="hl"><span>Equilíbrio</span></span></h1>
     <p class="hero-sub">Psicologia, neuropsicologia e neuropsicopedagogia para crianças, adolescentes e adultos, com atendimento on-line e presencial em Alphaville – Barueri/SP.</p>
-    <div class="hero-refs">
-      <a class="hero-ref" href="#sobre">
-        <img src="images/daniela-avatar.webp" width="64" height="64" alt="" fetchpriority="high">
-        <span><small>À frente da clínica</small><strong>Daniela da Silva Soares</strong><em>Psicóloga clínica e neuropsicóloga<span data-crp data-sep=" · " hidden></span></em></span>
-      </a>
-      <a class="hero-ref" href="#parceiros">
-        <span class="hero-ref-faces" id="heroFaces" aria-hidden="true"></span>
-        <span><small>Rede da clínica</small><strong>Profissionais parceiros</strong><em id="heroPPtxt">Conheça quem atende com a gente</em></span>
-      </a>
-    </div>
     <div class="hero-actions">
-      <a href="https://wa.me/5511947085492?text=Ol%C3%A1%2C%20Daniela%21%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="btn-primary">Agendar Consulta</a>
-      <a class="btn-ghost" href="#equipe">Conheça a equipe</a>
+      <a href="https://wa.me/5511947085492?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Alpha%20Equil%C3%ADbrio%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="btn-primary">Agendar Consulta</a>
+      <a class="btn-ghost" href="#comecar">Por onde começar?</a>
     </div>
+    <a class="g-badge hero-g" href="https://g.page/r/CW3vpsF_PQlxEAE/review" target="_blank" rel="noopener" aria-label="Nota 5,0 no Google. Ver avaliações">
+      <span class="g-stars"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><span><strong>5,0</strong> no Google</span>
+    </a>
+  </div>
+  <div class="hero-team">
+    <p class="ht-label">Quem cuida de você</p>
+    <ul class="ht-list" id="htList">
+      <li class="ht-item ht-lead"><a class="ht-card" href="#sobre">
+        <img src="images/equipe-daniela.webp" width="88" height="88" alt="" fetchpriority="high">
+        <span><small>À frente da clínica</small><strong>Daniela da Silva Soares</strong><em>Psicóloga e neuropsicóloga</em><b data-crp hidden></b></span>
+      </a></li>
+    </ul>
+    <p class="ht-hint" aria-hidden="true">Arraste para o lado →</p>
   </div>
 </section>
+
+<!-- ===== TEMAS (faixa) ===== -->
+<div class="temas" role="region" aria-label="Temas que acompanhamos">
+  <div class="temas-track">
+    <ul><li>Ansiedade</li><li>Depressão</li><li>Autoestima</li><li>Autismo (TEA)</li><li>Desenvolvimento infantil</li><li>Dificuldades de aprendizagem</li><li>Avaliação neuropsicológica</li><li>Orientação parental</li><li>Relacionamentos</li><li>Adolescência</li><li>Luto</li><li>Alfabetização</li></ul>
+    <ul aria-hidden="true"><li>Ansiedade</li><li>Depressão</li><li>Autoestima</li><li>Autismo (TEA)</li><li>Desenvolvimento infantil</li><li>Dificuldades de aprendizagem</li><li>Avaliação neuropsicológica</li><li>Orientação parental</li><li>Relacionamentos</li><li>Adolescência</li><li>Luto</li><li>Alfabetização</li></ul>
+  </div>
+</div>
 
 <!-- ===== SOBRE ===== -->
 <section class="section" id="sobre">
@@ -1029,6 +1179,72 @@
         <p>Sou Psicóloga Clínica, Neuropsicóloga, especialista em Saúde Mental, Terapia Cognitivo-Comportamental (TCC) e Análise do Comportamento Aplicada (ABA). Realizo atendimento psicológico para crianças, adolescentes e adultos, oferecendo um espaço acolhedor, ético e seguro.</p>
         <p>Acredito que cada pessoa possui uma história única e, por isso, cada processo terapêutico é conduzido de forma individualizada, respeitando suas necessidades, objetivos e momento de vida.</p>
         <a class="btn-link" href="#perfil">Ler perfil completo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== POR ONDE COMEÇAR ===== -->
+<section class="section" id="comecar">
+  <div class="container">
+    <div class="reveal">
+      <div class="s-label">Por onde começar?</div>
+      <h2 class="s-title">Para quem é o atendimento?</h2>
+      <p class="s-desc">Escolha uma opção e veja as áreas relacionadas e quem atende. Se tiver dúvida, a equipe da clínica ajuda você a escolher.</p>
+    </div>
+    <div class="glass tabs-box reveal">
+      <div class="tablist" role="tablist" aria-label="Para quem é o atendimento"><button class="tab" type="button" role="tab" id="tab-criancas" aria-controls="painel-criancas" aria-selected="true" tabindex="0">Crianças</button><button class="tab" type="button" role="tab" id="tab-adolescentes" aria-controls="painel-adolescentes" aria-selected="false" tabindex="-1">Adolescentes</button><button class="tab" type="button" role="tab" id="tab-adultos" aria-controls="painel-adultos" aria-selected="false" tabindex="-1">Adultos</button><button class="tab" type="button" role="tab" id="tab-familia" aria-controls="painel-familia" aria-selected="false" tabindex="-1">Pais e família</button></div>
+      <div class="tab-panel" role="tabpanel" id="painel-criancas" aria-labelledby="tab-criancas">
+        <div class="tp-main">
+          <h3>Desenvolvimento, comportamento e aprendizagem</h3>
+          <p>Avaliação e acompanhamento do desenvolvimento, do comportamento e da aprendizagem, sempre com a participação da família.</p>
+          <p class="tp-sub">Áreas relacionadas</p>
+          <ul class="tp-areas"><li><a href="#area-infantil">Desenvolvimento infantil e TEA</a></li><li><a href="#area-tea-aba">Autismo (TEA) e ABA</a></li><li><a href="#area-avaliacao">Avaliação neuropsicológica</a></li><li><a href="#area-orientacao-parental">Orientação parental</a></li></ul>
+        </div>
+        <div class="tp-side">
+          <p class="tp-sub">Quem atende</p>
+          <ul class="tp-pros"><li><img src="images/equipe-daniela.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Daniela da Silva Soares</strong><em>Psicóloga e neuropsicóloga · on-line e presencial</em></span></li><li><img src="images/parceiro-jessica-gomes.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Jessica Gomes</strong><em>Neuropsicopedagoga · presencial</em></span></li></ul>
+          <a class="btn-primary" href="https://wa.me/5511947085492?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Alpha%20Equil%C3%ADbrio%20e%20gostaria%20de%20agendar%20um%20atendimento%20para%20uma%20crian%C3%A7a." target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pela clínica</a>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="painel-adolescentes" aria-labelledby="tab-adolescentes" hidden>
+        <div class="tp-main">
+          <h3>Uma fase de muitas mudanças</h3>
+          <p>Apoio emocional para ansiedade, autoestima, relações e desafios escolares, respeitando o momento de cada adolescente.</p>
+          <p class="tp-sub">Áreas relacionadas</p>
+          <ul class="tp-areas"><li><a href="#area-ansiedade">Ansiedade</a></li><li><a href="#area-adolescentes-adultos">Terapia para adolescentes</a></li><li><a href="#area-avaliacao">Avaliação neuropsicológica</a></li></ul>
+        </div>
+        <div class="tp-side">
+          <p class="tp-sub">Quem atende</p>
+          <ul class="tp-pros"><li><img src="images/equipe-daniela.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Daniela da Silva Soares</strong><em>Psicóloga e neuropsicóloga · on-line e presencial</em></span></li><li><img src="images/parceiro-jessica-gomes.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Jessica Gomes</strong><em>Neuropsicopedagoga · presencial</em></span></li></ul>
+          <a class="btn-primary" href="https://wa.me/5511947085492?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Alpha%20Equil%C3%ADbrio%20e%20gostaria%20de%20agendar%20um%20atendimento%20para%20um%20adolescente." target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pela clínica</a>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="painel-adultos" aria-labelledby="tab-adultos" hidden>
+        <div class="tp-main">
+          <h3>Cuidado emocional para a vida adulta</h3>
+          <p>Psicoterapia para ansiedade, depressão, autoestima, relacionamentos e momentos de mudança, on-line ou presencial.</p>
+          <p class="tp-sub">Áreas relacionadas</p>
+          <ul class="tp-areas"><li><a href="#area-ansiedade">Ansiedade</a></li><li><a href="#area-adolescentes-adultos">Terapia para adultos</a></li><li><a href="#area-avaliacao">Avaliação neuropsicológica</a></li></ul>
+        </div>
+        <div class="tp-side">
+          <p class="tp-sub">Quem atende</p>
+          <ul class="tp-pros"><li><img src="images/equipe-daniela.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Daniela da Silva Soares</strong><em>Psicóloga e neuropsicóloga · on-line e presencial</em></span></li><li><img src="images/parceiro-zuleide-ordonio.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Zuleide Ordônio</strong><em>Psicóloga (TCC) · on-line</em></span></li></ul>
+          <a class="btn-primary" href="https://wa.me/5511947085492?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Alpha%20Equil%C3%ADbrio%20e%20gostaria%20de%20agendar%20um%20atendimento%20para%20mim." target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pela clínica</a>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="painel-familia" aria-labelledby="tab-familia" hidden>
+        <div class="tp-main">
+          <h3>Apoio para quem cuida</h3>
+          <p>Orientação para pais e cuidadores, com estratégias práticas para o dia a dia e o fortalecimento dos vínculos familiares.</p>
+          <p class="tp-sub">Áreas relacionadas</p>
+          <ul class="tp-areas"><li><a href="#area-orientacao-parental">Orientação parental</a></li><li><a href="#area-infantil">Desenvolvimento infantil e TEA</a></li></ul>
+        </div>
+        <div class="tp-side">
+          <p class="tp-sub">Quem atende</p>
+          <ul class="tp-pros"><li><img src="images/equipe-daniela.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Daniela da Silva Soares</strong><em>Psicóloga e neuropsicóloga · on-line e presencial</em></span></li></ul>
+          <a class="btn-primary" href="https://wa.me/5511947085492?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Alpha%20Equil%C3%ADbrio%20e%20gostaria%20de%20agendar%20uma%20orienta%C3%A7%C3%A3o%20para%20pais." target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pela clínica</a>
+        </div>
       </div>
     </div>
   </div>
@@ -1084,29 +1300,60 @@
   </div>
 </section>
 
+<!-- ===== QUEM CUIDA DE VOCÊ (Daniela + parceiros + equipe) ===== -->
+<section class="section" id="quem-cuida">
+  <div class="container">
+    <div class="reveal">
+      <div class="s-label">Equipe</div>
+      <h2 class="s-title">Quem cuida de você</h2>
+      <p class="s-desc">A Alpha Equilíbrio reúne a psicóloga Daniela da Silva Soares e profissionais parceiros, cada um com sua especialidade.</p>
+    </div>
+    <div class="qc-grid">
+      <article class="glass qc-lead reveal">
+        <img src="images/equipe-daniela.webp" width="800" height="800" alt="Daniela da Silva Soares" loading="lazy" decoding="async">
+        <div>
+          <p class="qc-tag">À frente da clínica</p>
+          <h3>Daniela da Silva Soares</h3>
+          <p class="qc-role">Psicóloga clínica e neuropsicóloga<span data-crp data-sep=" · " hidden></span></p>
+          <p class="qc-txt">Especialista em Saúde Mental, TCC e ABA. Atende crianças, adolescentes e adultos, on-line e presencial.</p>
+          <div class="qc-actions"><a class="btn-ghost" href="#perfil">Ler perfil completo</a></div>
+        </div>
+      </article>
+      <ul class="qc-list" id="qcList"></ul>
+    </div>
+    <div class="qc-foot reveal">
+      <a class="btn-primary" href="#parceiros">Ver perfis dos parceiros <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="qc-staff" href="#equipe">
+        <span class="qc-staff-faces" aria-hidden="true"><img src="images/equipe-hevellyn.webp" width="40" height="40" alt="" loading="lazy"><img src="images/equipe-kawan.webp" width="40" height="40" alt="" loading="lazy"></span>
+        <span>Conheça também a equipe da clínica</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ===== COMO FUNCIONA (steps) ===== -->
 <section class="section" id="como-funciona">
   <div class="container">
     <div class="reveal">
-      <div class="s-label">Atendimento</div>
-      <h2 class="s-title">Como funciona</h2>
-      <p class="s-desc">O atendimento, online ou presencial, oferece a mesma qualidade e o mesmo rigor ético — sempre pensado para o seu cuidado.</p>
+      <div class="s-label">Como funciona</div>
+      <h2 class="s-title">Do primeiro contato ao acompanhamento</h2>
+      <p class="s-desc">O atendimento, on-line ou presencial, tem a mesma qualidade e o mesmo cuidado ético.</p>
     </div>
     <ol class="steps">
       <li class="step reveal reveal-delay-1">
         <span class="step-n" aria-hidden="true">1</span>
-        <h3>Agendamento pelo WhatsApp</h3>
-        <p>Envie uma mensagem contando brevemente sua necessidade. A partir disso, combinamos o melhor horário e formato de atendimento: presencial ou on-line.</p>
+        <h3>Primeiro contato</h3>
+        <p>Você manda uma mensagem pelo WhatsApp contando brevemente o que precisa. A equipe da clínica indica a profissional mais adequada e combina o melhor horário, presencial ou on-line.</p>
       </li>
       <li class="step reveal reveal-delay-2">
         <span class="step-n" aria-hidden="true">2</span>
-        <h3>Primeira sessão</h3>
-        <p>Realizamos um encontro inicial para compreender sua demanda, conhecer sua história e definir juntos os objetivos do processo terapêutico.</p>
+        <h3>Acolhimento e avaliação</h3>
+        <p>No primeiro encontro, a profissional conhece sua história, entende a demanda e define com você os objetivos do acompanhamento.</p>
       </li>
       <li class="step reveal reveal-delay-3">
         <span class="step-n" aria-hidden="true">3</span>
-        <h3>Acompanhamento contínuo</h3>
-        <p>As sessões acontecem de forma regular, com intervenções personalizadas, sigilo profissional e foco no desenvolvimento emocional e na qualidade de vida.</p>
+        <h3>Acompanhamento</h3>
+        <p>As sessões seguem de forma regular, com intervenções baseadas em evidências científicas, sigilo profissional e foco no desenvolvimento emocional e na qualidade de vida.</p>
       </li>
     </ol>
   </div>
@@ -1119,6 +1366,7 @@
       <div class="s-label">Depoimentos</div>
       <h2 class="s-title">O que dizem sobre o atendimento</h2>
       <p class="s-desc">Avaliações reais de pacientes no Google.</p>
+      <a class="g-badge g-dark" href="https://g.page/r/CW3vpsF_PQlxEAE/review" target="_blank" rel="noopener" aria-label="Nota 5,0 no Google. Ver avaliações"><span class="g-stars"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><span><strong>5,0</strong> no Google</span></a>
     </div>
     <div class="testi-wrap">
       <figure class="testi-feat reveal reveal-delay-1">
@@ -1140,88 +1388,6 @@
         <a href="https://g.page/r/CW3vpsF_PQlxEAE/review" target="_blank" rel="noopener" class="btn-link reveal">Ver mais avaliações no Google →</a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===== FAQ ===== -->
-<section class="section" id="faq">
-  <div class="container">
-    <div class="reveal center">
-      <div class="s-label">Dúvidas frequentes</div>
-      <h2 class="s-title">Perguntas frequentes</h2>
-    </div>
-    <div class="faq-panel reveal">
-      <div class="faq-item">
-        <h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-1"><span class="faq-qt">O atendimento online tem o mesmo efeito do presencial?</span><span class="faq-icon" aria-hidden="true">+</span></button></h3>
-        <div class="faq-a" id="faq-1" role="region">Sim! Para adultos e adolescentes, os atendimentos online têm o mesmo efeito dos presenciais, pois a eficácia de um processo psicoterapêutico é baseada na relação entre psicólogo e paciente, não no espaço físico.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2"><span class="faq-qt">Como funciona o sigilo profissional?</span><span class="faq-icon" aria-hidden="true">+</span></button></h3>
-        <div class="faq-a" id="faq-2" role="region">Todo o atendimento segue o código de ética profissional da Psicologia. Tudo o que é compartilhado durante as sessões é estritamente confidencial.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3"><span class="faq-qt">E se eu não souber como começar a falar sobre meus sentimentos?</span><span class="faq-icon" aria-hidden="true">+</span></button></h3>
-        <div class="faq-a" id="faq-3" role="region">Não se preocupe! Você não precisa ir direto ao ponto. Desde o início você pode se familiarizar no seu próprio ritmo, e eu vou te auxiliar com escuta e técnicas para esse processo.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4"><span class="faq-qt">Posso usar o reembolso do meu plano de saúde?</span><span class="faq-icon" aria-hidden="true">+</span></button></h3>
-        <div class="faq-a" id="faq-4" role="region">As sessões são particulares. No entanto, posso emitir recibo para que você solicite reembolso junto ao seu convênio, conforme as regras do seu plano.</div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5"><span class="faq-qt">Como faço para agendar minha primeira sessão?</span><span class="faq-icon" aria-hidden="true">+</span></button></h3>
-        <div class="faq-a" id="faq-5" role="region">É simples! Basta clicar no botão de WhatsApp e me enviar uma mensagem. Vamos conversar sobre o que te trouxe até aqui e encontrar o melhor horário para você.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== COMO FUNCIONA — lista ícones ===== -->
-<section class="section" id="como-funciona-2">
-  <div class="container">
-    <div class="abord-wrap">
-    <div class="abord-head reveal">
-      <div class="s-label">Abordagem</div>
-      <h2 class="s-title">Como funciona o processo?</h2>
-      <p class="s-desc">Cada atendimento é conduzido de forma individualizada, respeitando sua história, suas necessidades e seus objetivos. O processo terapêutico é construído em parceria, com acolhimento, ética e estratégias baseadas em evidências científicas para promover saúde mental e qualidade de vida.</p>
-    </div>
-    <div class="funciona-list">
-      <div class="funciona-item reveal reveal-delay-1">
-        <div class="funciona-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg></div>
-        <div class="funciona-text">
-          <h3>Escuta acolhedora e sem julgamentos</h3>
-          <p>Um espaço seguro para que você possa falar sobre suas experiências, emoções e desafios com respeito, empatia e sigilo profissional.</p>
-        </div>
-      </div>
-      <div class="funciona-item reveal reveal-delay-2">
-        <div class="funciona-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/></svg></div>
-        <div class="funciona-text">
-          <h3>Avaliação e compreensão da demanda</h3>
-          <p>Identificamos os fatores emocionais, cognitivos e comportamentais envolvidos, construindo uma compreensão clara das dificuldades e dos objetivos terapêuticos.</p>
-        </div>
-      </div>
-      <div class="funciona-item reveal reveal-delay-3">
-        <div class="funciona-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg></div>
-        <div class="funciona-text">
-          <h3>Intervenções baseadas em evidências</h3>
-          <p>Utilizamos estratégias da Terapia Cognitivo-Comportamental (TCC) e outras abordagens fundamentadas cientificamente, sempre adaptadas às necessidades de cada paciente.</p>
-        </div>
-      </div>
-      <div class="funciona-item reveal reveal-delay-4">
-        <div class="funciona-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <div class="funciona-text">
-          <h3>Desenvolvimento de habilidades e autonomia</h3>
-          <p>O objetivo da terapia é fortalecer recursos emocionais, desenvolver estratégias de enfrentamento e promover mudanças consistentes para uma vida mais equilibrada e saudável.</p>
-        </div>
-      </div>
-      <div class="funciona-item reveal reveal-delay-5">
-        <div class="funciona-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
-        <div class="funciona-text">
-          <h3>Desenvolvimento de autoconhecimento</h3>
-          <p>Ao longo do processo, você constrói uma compreensão mais profunda de si mesmo, de suas emoções e de seus padrões, favorecendo escolhas mais conscientes e uma vida com mais sentido.</p>
-        </div>
-      </div>
-    </div>
-  </div>
   </div>
 </section>
 
@@ -1250,40 +1416,6 @@
         <p>Todos os atendimentos seguem rigorosamente o Código de Ética Profissional do Psicólogo, garantindo sigilo, confidencialidade e segurança durante todo o processo terapêutico.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===== EQUIPE (prévia — a página completa abre em #equipe) ===== -->
-<section class="section" id="time">
-  <div class="container">
-    <a class="glass team-teaser reveal" href="#equipe" aria-label="Conheça a equipe da clínica">
-      <span class="team-faces" aria-hidden="true">
-        <img src="images/equipe-hevellyn.webp" width="104" height="104" alt="" loading="lazy" decoding="async">
-        <img src="images/equipe-daniela.webp" width="104" height="104" alt="" class="lead-face" loading="lazy" decoding="async">
-        <img src="images/equipe-kawan.webp" width="104" height="104" alt="" loading="lazy" decoding="async">
-      </span>
-      <span class="team-teaser-txt">
-        <span class="s-label" style="display:block">Equipe</span>
-        <span class="s-title" style="display:block">Quem faz parte da clínica</span>
-        <p>Do primeiro contato até a sessão, conheça as pessoas que cuidam do seu atendimento.</p>
-      </span>
-      <span class="btn-primary">Conheça a equipe <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-    </a>
-  </div>
-</section>
-
-<!-- ===== PROFISSIONAIS PARCEIROS (prévia — a página completa abre em #parceiros) ===== -->
-<section class="section" id="rede" style="padding-top:0">
-  <div class="container">
-    <a class="glass team-teaser reveal" href="#parceiros" aria-label="Conheça os profissionais parceiros">
-      <span class="team-faces" id="ppFaces" aria-hidden="true"></span>
-      <span class="team-teaser-txt">
-        <span class="s-label" style="display:block">Profissionais parceiros</span>
-        <span class="s-title" style="display:block">Atendimento em parceria</span>
-        <p>Profissionais que atendem em parceria com a Alpha Equilíbrio, cada um com sua especialidade e forma de atendimento.</p>
-      </span>
-      <span class="btn-primary">Conheça os parceiros <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-    </a>
   </div>
 </section>
 
@@ -1327,60 +1459,33 @@
   </div>
 </section>
 
-<!-- ===== O QUE ESPERAR DO PROCESSO ===== -->
-<section class="section" id="processo">
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq">
   <div class="container">
-    <div class="reveal center" style="margin-bottom:40px">
-      <div class="s-label">Sua jornada</div>
-      <h2 class="s-title">O Que Esperar da Terapia?</h2>
-      <p class="s-desc center">Cada pessoa vivencia o processo terapêutico de forma única. A terapia respeita o seu tempo, suas necessidades e seus objetivos, promovendo mudanças consistentes ao longo do acompanhamento.</p>
+    <div class="reveal center">
+      <div class="s-label">Dúvidas frequentes</div>
+      <h2 class="s-title">Perguntas frequentes</h2>
     </div>
-    <div class="progress-grid">
-      <div class="glass progress-card reveal reveal-delay-1">
-        <div class="progress-header">
-          <div class="progress-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
-          <div><div class="progress-period">Primeiro passo</div><div class="progress-title">Acolhimento e compreensão</div></div>
-        </div>
-        <ul class="progress-ul">
-          <li>Espaço seguro e sigiloso para falar sobre suas dificuldades</li>
-          <li>Compreensão da sua história e das suas necessidades</li>
-          <li>Definição dos objetivos terapêuticos</li>
-        </ul>
+    <div class="faq-panel reveal">
+      <div class="faq-item">
+        <h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-1"><span class="faq-qt">O atendimento online tem o mesmo efeito do presencial?</span><span class="faq-icon" aria-hidden="true">+</span></button></h3>
+        <div class="faq-a" id="faq-1" role="region">Sim! Para adultos e adolescentes, os atendimentos online têm o mesmo efeito dos presenciais, pois a eficácia de um processo psicoterapêutico é baseada na relação entre psicólogo e paciente, não no espaço físico.</div>
       </div>
-      <div class="glass progress-card reveal reveal-delay-2">
-        <div class="progress-header">
-          <div class="progress-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
-          <div><div class="progress-period">Durante o processo</div><div class="progress-title">Desenvolvimento de habilidades</div></div>
-        </div>
-        <ul class="progress-ul">
-          <li>Identificação de padrões de pensamento e comportamento</li>
-          <li>Desenvolvimento de estratégias para lidar com emoções e desafios</li>
-          <li>Fortalecimento da autoestima e da autonomia</li>
-        </ul>
+      <div class="faq-item">
+        <h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2"><span class="faq-qt">Como funciona o sigilo profissional?</span><span class="faq-icon" aria-hidden="true">+</span></button></h3>
+        <div class="faq-a" id="faq-2" role="region">Todo o atendimento segue o código de ética profissional da Psicologia. Tudo o que é compartilhado durante as sessões é estritamente confidencial.</div>
       </div>
-      <div class="glass progress-card reveal reveal-delay-3">
-        <div class="progress-header">
-          <div class="progress-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-          <div><div class="progress-period">Mudanças ao longo da terapia</div><div class="progress-title">Crescimento emocional</div></div>
-        </div>
-        <ul class="progress-ul">
-          <li>Maior equilíbrio emocional</li>
-          <li>Melhora nos relacionamentos</li>
-          <li>Desenvolvimento de habilidades de enfrentamento</li>
-          <li>Mais clareza para tomar decisões</li>
-        </ul>
+      <div class="faq-item">
+        <h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3"><span class="faq-qt">E se eu não souber como começar a falar sobre meus sentimentos?</span><span class="faq-icon" aria-hidden="true">+</span></button></h3>
+        <div class="faq-a" id="faq-3" role="region">Não se preocupe! Você não precisa ir direto ao ponto. Desde o início você pode se familiarizar no seu próprio ritmo, e eu vou te auxiliar com escuta e técnicas para esse processo.</div>
       </div>
-      <div class="glass progress-card reveal reveal-delay-4">
-        <div class="progress-header">
-          <div class="progress-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></div>
-          <div><div class="progress-period">Continuidade</div><div class="progress-title">Qualidade de vida</div></div>
-        </div>
-        <ul class="progress-ul">
-          <li>Autoconhecimento aprofundado</li>
-          <li>Bem-estar emocional sustentável</li>
-          <li>Estratégias para lidar com futuras dificuldades</li>
-          <li>Desenvolvimento pessoal contínuo</li>
-        </ul>
+      <div class="faq-item">
+        <h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4"><span class="faq-qt">Posso usar o reembolso do meu plano de saúde?</span><span class="faq-icon" aria-hidden="true">+</span></button></h3>
+        <div class="faq-a" id="faq-4" role="region">As sessões são particulares. No entanto, posso emitir recibo para que você solicite reembolso junto ao seu convênio, conforme as regras do seu plano.</div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5"><span class="faq-qt">Como faço para agendar minha primeira sessão?</span><span class="faq-icon" aria-hidden="true">+</span></button></h3>
+        <div class="faq-a" id="faq-5" role="region">É simples! Basta clicar no botão de WhatsApp e me enviar uma mensagem. Vamos conversar sobre o que te trouxe até aqui e encontrar o melhor horário para você.</div>
       </div>
     </div>
   </div>
@@ -1406,7 +1511,7 @@
       <div class="footer-logo">
         <img class="logo-img logo-img-foot" src="images/logo-alpha.webp" width="211" height="112" alt="Alpha Equilíbrio" loading="lazy" decoding="async">
       </div>
-      <p>Atendimento psicológico online e presencial com acolhimento, empatia e profissionalismo.</p>
+      <p>Clínica de psicologia com atendimento on-line e presencial, com acolhimento, ética e profissionalismo.</p>
       <div class="footer-contact">
         <p class="addr"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Alameda Rio Negro, 967 – Sala 613<br>Edifício Alpha Premium · Alphaville – Barueri/SP</span></p>
         <p class="addr"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:danifersoa@gmail.com">danifersoa@gmail.com</a></p>
@@ -1415,7 +1520,8 @@
     <nav class="footer-links" aria-label="Links do rodapé">
       <a href="#sobre">Sobre</a>
       <a href="#areas">Áreas de atuação</a>
-      <a href="#modalidades">Como funciona</a>
+      <a href="#comecar">Por onde começar</a>
+      <a href="#como-funciona">Como funciona</a>
       <a href="#equipe">Equipe</a>
       <a href="#parceiros">Profissionais parceiros</a>
       <a href="#localizacao">Localização</a>
@@ -1435,7 +1541,11 @@
     </a>
     </div>
   </div>
-  <div class="footer-bottom"><p>© <span id="ano">2026</span> Daniela da Silva Soares — Psicóloga<span data-crp data-sep=" · " hidden></span> · Atendimento Online e Presencial · Todos os direitos reservados.</p></div>
+  <div class="container"><div class="crise" role="note">
+    <svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>
+    <p><strong>Precisa de ajuda agora?</strong> Este site não oferece atendimento de urgência. Em situação de crise ou risco à vida, ligue para o <a href="tel:188">CVV 188</a> (24 horas, gratuito) ou para o <a href="tel:192">SAMU 192</a>.</p>
+  </div></div>
+  <div class="footer-bottom"><p>© <span id="ano">2026</span> Clínica de Psicologia Alpha Equilíbrio · Daniela da Silva Soares — Psicóloga<span data-crp data-sep=" · " hidden></span> · Todos os direitos reservados.</p></div>
 </footer>
 
 <a href="https://wa.me/5511947085492?text=Ol%C3%A1%2C%20Daniela%21%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="wa-float" title="WhatsApp" aria-label="Conversar no WhatsApp">
@@ -1493,8 +1603,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- ===== SUBPÁGINAS (abrem pelo link, ex.: #area-ansiedade) ===== -->
-<div class="detail-overlay" id="detail-parceiros" data-route="parceiros" data-back="#rede" role="dialog" aria-modal="true" aria-labelledby="h-parceiros">
-  <div class="detail-close-bar"><div class="container"><a class="detail-back" href="#rede"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>Voltar</a><span class="detail-title-bar">Parceiros</span><span style="width:70px"></span></div></div>
+<div class="detail-overlay" id="detail-parceiros" data-route="parceiros" data-back="#quem-cuida" role="dialog" aria-modal="true" aria-labelledby="h-parceiros">
+  <div class="detail-close-bar"><div class="container"><a class="detail-back" href="#quem-cuida"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>Voltar</a><span class="detail-title-bar">Parceiros</span><span style="width:70px"></span></div></div>
   <div class="detail-inner">
     <p class="detail-eyebrow">Profissionais parceiros</p>
     <h2 class="detail-h1" id="h-parceiros" tabindex="-1">Atendimento em parceria</h2>
@@ -1505,8 +1615,8 @@
   </div>
 </div>
 
-<div class="detail-overlay" id="detail-equipe" data-route="equipe" data-back="#time" role="dialog" aria-modal="true" aria-labelledby="h-equipe">
-  <div class="detail-close-bar"><div class="container"><a class="detail-back" href="#time"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>Voltar</a><span class="detail-title-bar">Equipe</span><span style="width:70px"></span></div></div>
+<div class="detail-overlay" id="detail-equipe" data-route="equipe" data-back="#quem-cuida" role="dialog" aria-modal="true" aria-labelledby="h-equipe">
+  <div class="detail-close-bar"><div class="container"><a class="detail-back" href="#quem-cuida"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>Voltar</a><span class="detail-title-bar">Equipe</span><span style="width:70px"></span></div></div>
   <div class="detail-inner">
     <p class="detail-eyebrow">Equipe</p>
     <h2 class="detail-h1" id="h-equipe" tabindex="-1">Conheça a equipe</h2>
@@ -1769,8 +1879,8 @@ var PARCEIROS = [
 (function(){
   var CLINICA = "5511947085492";
   var esc = function(t){ return String(t || "").replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); };
-  var list = document.getElementById("ppList"), faces = document.getElementById("ppFaces"), hfaces = document.getElementById("heroFaces");
-  var html = "", fhtml = "", hhtml = "";
+  var list = document.getElementById("ppList"), htList = document.getElementById("htList"), qcList = document.getElementById("qcList");
+  var html = "", hhtml = "", qhtml = "";
   var row = function(rot, val){
     if (Array.isArray(val)) return val.length ? '<div><dt>' + rot + '</dt><dd><ul class="pp-list-f">' + val.map(function(v){ return '<li>' + esc(v) + '</li>'; }).join('') + '</ul></dd></div>' : '';
     return val ? '<div><dt>' + rot + '</dt><dd>' + esc(val) + '</dd></div>' : '';
@@ -1798,19 +1908,21 @@ var PARCEIROS = [
           + (p.areas && p.areas.length ? '<ul class="pp-tags" aria-label="Áreas de atuação">' + p.areas.map(function(a){ return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' : '')
           + '</div>' : '')
       + '</li>';
-    if (i < 3) {
-      fhtml += '<img src="' + esc(p.foto) + '" width="104" height="104" alt="" loading="lazy" decoding="async"' + (i === 0 ? ' class="lead-face"' : '') + '>';
-      hhtml += '<img src="' + esc(p.foto) + '" width="56" height="56" alt="" decoding="async">';
-    }
+    var info = [p.publico, p.modalidade].filter(Boolean).join(" · ");
+    hhtml += '<li class="ht-item"><a class="ht-card" href="#parceiros"><img src="' + esc(p.foto) + '" width="88" height="88" alt="" decoding="async">'
+      + '<span><small>Parceira</small><strong>' + esc(p.nome) + '</strong><em>' + esc(p.titulo) + '</em>' + (p.registro ? '<b>' + esc(p.registro) + '</b>' : '') + '</span></a></li>';
+    qhtml += '<li class="glass qc-card"><img src="' + esc(p.foto) + '" width="800" height="800" alt="' + esc(p.nome) + '" loading="lazy" decoding="async">'
+      + '<div><p class="qc-tag">Profissional parceira</p><h3>' + esc(p.nome) + '</h3><p class="qc-role">' + esc(p.titulo) + (p.registro ? ' · ' + esc(p.registro) : '') + '</p>'
+      + (info ? '<p class="qc-info">' + esc(info) + '</p>' : '') + '<a class="btn-link" href="#parceiros">Conheça a profissional</a></div></li>';
   });
-  list.innerHTML = html; faces.innerHTML = fhtml; if (hfaces) hfaces.innerHTML = hhtml;
+  list.innerHTML = html; if (htList) htList.insertAdjacentHTML("beforeend", hhtml); if (qcList) qcList.innerHTML = qhtml;
   list.addEventListener("click", function(e){
     var b = e.target.closest(".pp-more"); if (!b) return;
     var d = document.getElementById(b.getAttribute("aria-controls")), open = b.getAttribute("aria-expanded") !== "true";
     b.setAttribute("aria-expanded", open); d.hidden = !open;
     b.firstChild.nodeValue = open ? "Ver menos" : "Conheça a profissional";
   });
-  if (!PARCEIROS.length) { ["rede"].forEach(function(id){ var r = document.getElementById(id); if (r) r.hidden = true; }); }
+  if (!PARCEIROS.length) { ["qcList"].forEach(function(id){ var r = document.getElementById(id); if (r) r.hidden = true; }); }
 })();
 </script>
 <script>
@@ -1905,6 +2017,23 @@ var CRP = "06/122468";
   var tx = null;
   lb.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, { passive:true });
   lb.addEventListener('touchend', function(e){ if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) lbShow(gi + (dx < 0 ? 1 : -1)); tx = null; });
+
+  /* Por onde começar: abas */
+  var tabs = $$('.tablist .tab');
+  function selTab(t, focus){
+    tabs.forEach(function(x){ var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ selTab(t); });
+    t.addEventListener('keydown', function(e){
+      var k = e.key, n = null;
+      if (k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      else if (k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (k === 'Home') n = tabs[0]; else if (k === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); selTab(n, true); }
+    });
+  });
 
   /* FAQ */
   $$('.faq-q').forEach(function(btn){

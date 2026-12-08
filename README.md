@@ -10,7 +10,9 @@ Site da psicóloga **Daniela da Silva Soares** (CRP 06/122468), psicóloga clín
 
 Página única em HTML, CSS e JavaScript puro, sem frameworks e sem etapa de build.
 
+- Topo com a equipe e nota do Google, "Por onde começar?" com abas por público e seção "Quem cuida de você"
 - Áreas de atuação, equipe e profissionais parceiros em páginas próprias, cada uma com seu link (`/#area-ansiedade`, `/#equipe`, `/#parceiros`)
+- Rodapé com aviso de crise (CVV 188 e SAMU 192)
 - Agendamento pelo WhatsApp
 - Painel de acessibilidade com Libras (VLibras), leitura em voz alta, tamanho do texto, alto contraste e outras ferramentas
 - Imagens em WebP com carregamento sob demanda; mapa e VLibras só carregam quando a pessoa pede
