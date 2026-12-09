@@ -923,7 +923,13 @@
     }
 
     /* ============ FAIXA DE TEMAS ============ */
-    .temas { position:relative; z-index:1; overflow:hidden; padding:26px 0; background:transparent; border-top:1px solid rgba(15,61,42,.10); border-bottom:1px solid rgba(15,61,42,.10); -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+    .temas { position:relative; z-index:1; width:min(1180px, calc(100% - 40px)); margin:8px auto; padding:22px 0; border-radius:100px;
+      background:linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.28));
+      -webkit-backdrop-filter:blur(18px) saturate(160%); backdrop-filter:blur(18px) saturate(160%);
+      border:1px solid rgba(255,255,255,.85);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(15,61,42,.05), 0 20px 50px -30px rgba(15,61,42,.35), 0 2px 8px -4px rgba(15,61,42,.08); }
+    .temas::before { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 55%); opacity:.6; }
+    .temas-win { position:relative; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent); mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent); }
     .temas-track { display:flex; width:max-content; animation:temas 80s linear infinite; }
     .temas:hover .temas-track { animation-play-state:paused; }
     .temas ul { display:flex; list-style:none; margin:0; padding:0; }
@@ -932,13 +938,13 @@
     @keyframes temas { to { transform:translateX(-50%); } }
     html.a11y-calm .temas-track { animation:none !important; }
     html.a11y-calm .temas ul[aria-hidden] { display:none; }
-    html.a11y-calm .temas ul { flex-wrap:wrap; justify-content:center; row-gap:8px; width:100vw; }
+    html.a11y-calm .temas ul { flex-wrap:wrap; justify-content:center; row-gap:8px; width:100%; } html.a11y-calm .temas-track { width:auto; } html.a11y-calm .temas { border-radius:28px; }
     @media (prefers-reduced-motion: reduce) {
       .temas-track { animation:none; }
       .temas ul[aria-hidden] { display:none; }
-      .temas ul { flex-wrap:wrap; justify-content:center; row-gap:8px; width:100vw; }
+      .temas ul { flex-wrap:wrap; justify-content:center; row-gap:8px; width:100%; } .temas-track { width:auto; } .temas { border-radius:28px; }
     }
-    @media(max-width:600px){ .temas li { font-size:17px; padding:0 20px; } .temas li::after { margin-left:40px; } .temas { padding:20px 0; } }
+    @media(max-width:600px){ .temas li { font-size:17px; padding:0 20px; } .temas li::after { margin-left:40px; } .temas { padding:17px 0; width:calc(100% - 28px); } }
 
     /* ============ POR ONDE COMEÇAR ============ */
     .tabs-box { padding:10px; }
@@ -1183,10 +1189,10 @@
 
 <!-- ===== TEMAS (faixa) ===== -->
 <div class="temas" role="region" aria-label="Temas que acompanhamos">
-  <div class="temas-track">
+  <div class="temas-win"><div class="temas-track">
     <ul><li>Ansiedade</li><li>Depressão</li><li>Autoestima</li><li>Autismo (TEA)</li><li>Desenvolvimento infantil</li><li>Dificuldades de aprendizagem</li><li>Avaliação neuropsicológica</li><li>Orientação parental</li><li>Relacionamentos</li><li>Adolescência</li><li>Luto</li><li>Alfabetização</li></ul>
     <ul aria-hidden="true"><li>Ansiedade</li><li>Depressão</li><li>Autoestima</li><li>Autismo (TEA)</li><li>Desenvolvimento infantil</li><li>Dificuldades de aprendizagem</li><li>Avaliação neuropsicológica</li><li>Orientação parental</li><li>Relacionamentos</li><li>Adolescência</li><li>Luto</li><li>Alfabetização</li></ul>
-  </div>
+  </div></div>
 </div>
 
 <!-- ===== SOBRE ===== -->
