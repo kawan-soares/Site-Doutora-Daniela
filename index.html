@@ -1023,9 +1023,10 @@
     .footer-bottom { border-top-color:rgba(255,255,255,.12); }
     .footer-bottom p { color:rgba(255,255,255,.62); }
     .footer :focus-visible { outline-color:#9FD9B8; }
-    .crise { display:flex; gap:14px; align-items:flex-start; padding:18px 20px; margin-bottom:28px; border-radius:18px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); }
-    .crise .ic { width:22px; height:22px; color:#9FD9B8; flex-shrink:0; margin-top:2px; }
-    .crise p { font-size:14px; line-height:1.65; color:rgba(255,255,255,.85); }
+    .crise { padding:20px 24px; margin:8px 0 28px; border-radius:20px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); }
+    .crise-t { display:flex; align-items:center; gap:10px; margin:0 0 6px; font-size:15px; }
+    .crise .ic { width:20px; height:20px; color:#9FD9B8; flex-shrink:0; }
+    .crise p { font-size:14px; line-height:1.65; color:rgba(255,255,255,.85); margin:0; }
     .crise strong { color:#fff; }
     .crise a { color:#fff; font-weight:700; text-underline-offset:3px; }
     html.a11y-hc .footer { background:#00281A; }
@@ -1080,6 +1081,8 @@
       .footer-inner { flex-direction:column; gap:20px; }
       .footer-links { margin-left:0; }
       .footer-wa { font-size:13px; padding:11px 18px; }
+      .footer-social { align-self:stretch; }
+      .crise { margin-top:28px; padding:18px 20px; }
 
       .wa-float { width:50px; height:50px; right:16px; bottom:20px; }
       .wa-float svg { width:24px; height:24px; }
@@ -1574,8 +1577,8 @@
     </div>
   </div>
   <div class="container"><div class="crise" role="note">
-    <svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>
-    <p><strong>Precisa de ajuda agora?</strong> Este site não oferece atendimento de urgência. Em situação de crise ou risco à vida, ligue para o <a href="tel:188">CVV 188</a> (24 horas, gratuito) ou para o <a href="tel:192">SAMU 192</a>.</p>
+    <p class="crise-t"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><strong>Precisa de ajuda agora?</strong></p>
+    <p>Este site não oferece atendimento de urgência. Em situação de crise ou risco à vida, ligue para o <a href="tel:188">CVV 188</a> (24 horas, gratuito) ou para o <a href="tel:192">SAMU 192</a>.</p>
   </div></div>
   <div class="footer-bottom"><p>© <span id="ano">2026</span> Clínica de Psicologia Alpha Equilíbrio · Daniela da Silva Soares — Psicóloga<span data-crp data-sep=" · " hidden></span> · Todos os direitos reservados.</p></div>
 </footer>
