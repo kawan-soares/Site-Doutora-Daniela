@@ -813,6 +813,31 @@
     }
 
 
+    /* ============ PÁGINA INDIVIDUAL DA PARCEIRA ============ */
+    .pf-head { display:grid; grid-template-columns:240px 1fr; gap:36px; align-items:center; margin-bottom:36px; }
+    .pf-head img { width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:28px; display:block; box-shadow:0 24px 50px -30px rgba(15,61,42,.55); }
+    .pf-head .detail-h1 { margin-bottom:10px; font-size:clamp(32px,4.4vw,48px); }
+    .pf-role { font-size:16px; font-weight:600; color:var(--sage-dk); line-height:1.5; margin:0 0 22px; }
+    .pf .pp-info { margin-bottom:8px; }
+    .detail-body .pf-cta { margin:36px 0 8px; padding:26px 28px; border-radius:22px; background:var(--mint); display:flex; flex-wrap:wrap; gap:16px 24px; align-items:center; justify-content:space-between; }
+    .detail-body .pf-cta p { margin:0; color:var(--forest); font-size:15.5px; line-height:1.6; }
+    .detail-body .pf-outras { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+    .detail-body .pf-outras li { padding:0; margin:0; }
+    .detail-body .pf-outras li::before { content:none; }
+    .pf-outras a { display:flex; align-items:center; gap:14px; padding:10px 16px 10px 10px; border-radius:18px; background:#fff; text-decoration:none; color:inherit; box-shadow:0 12px 30px -24px rgba(15,61,42,.5); transition:transform .2s; }
+    .pf-outras a:hover { transform:translateY(-2px); }
+    .pf-outras img { width:56px; height:56px; border-radius:14px; object-fit:cover; flex-shrink:0; }
+    .pf-outras strong { display:block; font-family:var(--serif); font-size:17px; font-weight:600; color:var(--ink); line-height:1.25; }
+    .pf-outras em { display:block; font-style:normal; font-size:13px; color:var(--ink-soft); line-height:1.4; }
+    .detail-body .pf-todas { margin:26px 0 0; }
+    .pf .btn-primary .ic-wa { width:18px; height:18px; }
+    @media(max-width:700px){
+      .pf-head { grid-template-columns:1fr; gap:22px; text-align:left; }
+      .pf-head img { max-width:200px; }
+      .pf-head .btn-primary, .pf-cta .btn-primary { width:100%; justify-content:center; }
+      .pf .pp-info { grid-template-columns:1fr; }
+    }
+
     /* ============ ABERTURA: CLÍNICA + REFERÊNCIAS ============ */
     .hero-refs { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin:0 auto 36px; }
     .hero-ref {
@@ -850,6 +875,7 @@
     .pp-info.pp-sum { grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); }
     .pp-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
     .pp-more { display:inline-flex; align-items:center; gap:8px; padding:14px 22px; border-radius:100px; border:1.5px solid var(--sage); background:#fff; color:var(--sage-dk); font:600 14.5px "Inter",sans-serif; cursor:pointer; }
+    a.pp-more { text-decoration:none; }
     .pp-more:hover { background:var(--mint); }
     .pp-more:focus-visible { outline:3px solid var(--sage); outline-offset:3px; }
     .pp-more svg { width:16px; height:16px; transition:transform .3s; }
@@ -897,12 +923,12 @@
     }
 
     /* ============ FAIXA DE TEMAS ============ */
-    .temas { position:relative; z-index:1; background:var(--forest); overflow:hidden; padding:20px 0; }
-    .temas-track { display:flex; width:max-content; animation:temas 48s linear infinite; }
+    .temas { position:relative; z-index:1; overflow:hidden; padding:26px 0; background:transparent; border-top:1px solid rgba(15,61,42,.10); border-bottom:1px solid rgba(15,61,42,.10); -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+    .temas-track { display:flex; width:max-content; animation:temas 80s linear infinite; }
     .temas:hover .temas-track { animation-play-state:paused; }
     .temas ul { display:flex; list-style:none; margin:0; padding:0; }
-    .temas li { font-family:var(--serif); font-style:italic; font-size:22px; color:#D6EFE0; white-space:nowrap; padding:0 22px; display:flex; align-items:center; gap:44px; }
-    .temas li::after { content:""; width:7px; height:7px; border-radius:50%; background:#9FD9B8; margin-left:22px; }
+    .temas li { font-family:var(--serif); font-weight:500; font-size:19px; letter-spacing:.01em; color:var(--forest); white-space:nowrap; padding:0 30px; display:flex; align-items:center; }
+    .temas li::after { content:""; width:5px; height:5px; transform:rotate(45deg); background:var(--sage); opacity:.55; margin-left:60px; }
     @keyframes temas { to { transform:translateX(-50%); } }
     html.a11y-calm .temas-track { animation:none !important; }
     html.a11y-calm .temas ul[aria-hidden] { display:none; }
@@ -912,7 +938,7 @@
       .temas ul[aria-hidden] { display:none; }
       .temas ul { flex-wrap:wrap; justify-content:center; row-gap:8px; width:100vw; }
     }
-    @media(max-width:600px){ .temas li { font-size:18px; padding:0 16px; } .temas li::after { margin-left:16px; } .temas { padding:16px 0; } }
+    @media(max-width:600px){ .temas li { font-size:17px; padding:0 20px; } .temas li::after { margin-left:40px; } .temas { padding:20px 0; } }
 
     /* ============ POR ONDE COMEÇAR ============ */
     .tabs-box { padding:10px; }
@@ -1909,43 +1935,55 @@ var PARCEIROS = [
     if (Array.isArray(val)) return val.length ? '<div><dt>' + rot + '</dt><dd><ul class="pp-list-f">' + val.map(function(v){ return '<li>' + esc(v) + '</li>'; }).join('') + '</ul></dd></div>' : '';
     return val ? '<div><dt>' + rot + '</dt><dd>' + esc(val) + '</dd></div>' : '';
   };
+  var slug = function(p){ return "parceira-" + p.nome.split(" ")[0].normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
+  var arrow = '<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>';
+  var pages = "";
   PARCEIROS.forEach(function(p, i){
-    var primeiro = p.nome.split(" ")[0];
+    var primeiro = p.nome.split(" ")[0], rota = slug(p);
     var msg = encodeURIComponent("Olá! Vi o site da Alpha Equilíbrio e gostaria de agendar um atendimento com " + p.nome + ".");
     var wa = "https://wa.me/" + (p.whatsapp || CLINICA) + "?text=" + msg;
     var aps = [].concat(p.apresentacao || []);
+    var papel = esc(p.titulo) + (p.registro ? ' · ' + esc(p.registro) : '');
+    var agendar = '<a class="btn-primary" href="' + wa + '" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Agendar com ' + esc(primeiro) + ' pela clínica</a>';
     var sum = row("Especialidade", p.especialidade) + row("Público atendido", p.publico) + row("Modalidade", p.modalidade);
-    var det = row("Formação", p.formacao) + row("Abordagem", p.abordagem);
-    var temDet = det || aps.length || (p.areas && p.areas.length);
-    var id = "pp-det-" + i;
+    var form = row("Formação", p.formacao).replace('<div>', '<div class="wide">');
+    var abord = row("Abordagem", p.abordagem);
+
+    /* Card resumido (lista geral de parceiras) */
     html += '<li class="glass pp">'
       + '<div class="pp-top"><img src="' + esc(p.foto) + '" width="800" height="800" alt="' + esc(p.nome) + '" loading="lazy" decoding="async">'
-      + '<div><h3>' + esc(p.nome) + '</h3><div class="pp-crp">' + esc(p.titulo) + (p.registro ? ' · ' + esc(p.registro) : '') + '</div></div></div>'
+      + '<div><h3>' + esc(p.nome) + '</h3><div class="pp-crp">' + papel + '</div></div></div>'
       + (sum ? '<dl class="pp-info pp-sum">' + sum + '</dl>' : '')
-      + '<div class="pp-actions">'
-      + '<a class="btn-primary" href="' + wa + '" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Agendar com ' + esc(primeiro) + ' pela clínica</a>'
-      + (temDet ? '<button class="pp-more" type="button" aria-expanded="false" aria-controls="' + id + '">Conheça a profissional<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : '')
-      + '</div>'
-      + (temDet ? '<div class="pp-det" id="' + id + '" hidden>'
-          + (det ? '<dl class="pp-info">' + det + '</dl>' : '')
-          + aps.map(function(t){ return '<p class="pp-bio">' + esc(t) + '</p>'; }).join('')
-          + (p.areas && p.areas.length ? '<ul class="pp-tags" aria-label="Áreas de atuação">' + p.areas.map(function(a){ return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' : '')
-          + '</div>' : '')
-      + '</li>';
-    var info = [p.publico, p.modalidade].filter(Boolean).join(" · ");
-    hhtml += '<li class="ht-item"><a class="ht-card" href="#parceiros"><img src="' + esc(p.foto) + '" width="88" height="88" alt="" decoding="async">'
+      + '<div class="pp-actions">' + agendar
+      + '<a class="pp-more" href="#' + rota + '">Ver perfil completo' + arrow + '</a></div></li>';
+
+    /* Página individual (#parceira-nome) */
+    var outras = PARCEIROS.filter(function(o){ return o !== p; }).map(function(o){
+      return '<li><a href="#' + slug(o) + '"><img src="' + esc(o.foto) + '" width="56" height="56" alt="" loading="lazy" decoding="async"><span><strong>' + esc(o.nome) + '</strong><em>' + esc(o.titulo) + '</em></span></a></li>';
+    }).join('');
+    pages += '<div class="detail-overlay" id="detail-' + rota + '" data-route="' + rota + '" data-back="#quem-cuida" role="dialog" aria-modal="true" aria-labelledby="h-' + rota + '">'
+      + '<div class="detail-close-bar"><div class="container"><a class="detail-back" href="#quem-cuida">' + arrow + 'Voltar</a><span class="detail-title-bar">' + esc(primeiro) + '</span><span style="width:70px"></span></div></div>'
+      + '<div class="detail-inner pf"><div class="pf-head"><img src="' + esc(p.foto) + '" width="800" height="800" alt="' + esc(p.nome) + '" loading="lazy" decoding="async">'
+      + '<div><p class="detail-eyebrow">Profissional parceira</p><h2 class="detail-h1" id="h-' + rota + '" tabindex="-1">' + esc(p.nome) + '</h2>'
+      + '<p class="pf-role">' + papel + '</p>' + agendar + '</div></div>'
+      + '<div class="detail-body">'
+      + (sum || form || abord ? '<dl class="pp-info">' + sum + abord + form + '</dl>' : '')
+      + (aps.length ? '<h3>Sobre ' + esc(primeiro) + '</h3>' + aps.map(function(t){ return '<p>' + esc(t) + '</p>'; }).join('') : '')
+      + (p.areas && p.areas.length ? '<h3>Áreas de atuação</h3><ul class="pp-tags">' + p.areas.map(function(a){ return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' : '')
+      + '<div class="pf-cta"><p>O agendamento é feito pela equipe da clínica, pelo WhatsApp.</p>' + agendar + '</div>'
+      + (outras ? '<h3>Outras parceiras</h3><ul class="pf-outras">' + outras + '</ul>' : '')
+      + '<p class="pf-todas"><a class="btn-link" href="#parceiros">Ver todas as parceiras</a></p>'
+      + '</div></div></div>';
+
+    hhtml += '<li class="ht-item"><a class="ht-card" href="#' + rota + '"><img src="' + esc(p.foto) + '" width="88" height="88" alt="" decoding="async">'
       + '<span><small>Parceira</small><strong>' + esc(p.nome) + '</strong><em>' + esc(p.titulo) + '</em>' + (p.registro ? '<b>' + esc(p.registro) + '</b>' : '') + '</span></a></li>';
+    var info = [p.publico, p.modalidade].filter(Boolean).join(" · ");
     qhtml += '<li class="glass qc-card"><img src="' + esc(p.foto) + '" width="800" height="800" alt="' + esc(p.nome) + '" loading="lazy" decoding="async">'
-      + '<div><p class="qc-tag">Profissional parceira</p><h3>' + esc(p.nome) + '</h3><p class="qc-role">' + esc(p.titulo) + (p.registro ? ' · ' + esc(p.registro) : '') + '</p>'
-      + (info ? '<p class="qc-info">' + esc(info) + '</p>' : '') + '<a class="btn-link" href="#parceiros">Conheça a profissional</a></div></li>';
+      + '<div><p class="qc-tag">Profissional parceira</p><h3>' + esc(p.nome) + '</h3><p class="qc-role">' + papel + '</p>'
+      + (info ? '<p class="qc-info">' + esc(info) + '</p>' : '') + '<a class="btn-link" href="#' + rota + '">Conheça a profissional</a></div></li>';
   });
   list.innerHTML = html; if (htList) htList.insertAdjacentHTML("beforeend", hhtml); if (qcList) qcList.innerHTML = qhtml;
-  list.addEventListener("click", function(e){
-    var b = e.target.closest(".pp-more"); if (!b) return;
-    var d = document.getElementById(b.getAttribute("aria-controls")), open = b.getAttribute("aria-expanded") !== "true";
-    b.setAttribute("aria-expanded", open); d.hidden = !open;
-    b.firstChild.nodeValue = open ? "Ver menos" : "Conheça a profissional";
-  });
+  document.getElementById("detail-parceiros").insertAdjacentHTML("afterend", pages);
   if (!PARCEIROS.length) { ["qcList"].forEach(function(id){ var r = document.getElementById(id); if (r) r.hidden = true; }); }
 })();
 </script>
